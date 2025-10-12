@@ -1,14 +1,16 @@
 services:
   db:
-    container_name: spendcraft_db
+    container_name: "${DB_CONTAINER_NAME:-spendcraft-db}"
     image: postgres
     restart: always
+    env_file:
+      - .env
     ports:
-      - "2010:5432"  # Corrected spacing
+      - "${DB_PORT:-5432}:5432"
     environment:
-      POSTGRES_USER: shijith
-      POSTGRES_DB: spendcraft_db
-      POSTGRES_PASSWORD: mySecretPassword
+      POSTGRES_USER: "${DB_USER:-postgres}"
+      POSTGRES_DB: "${DB_NAME:-spendcraft}"
+      POSTGRES_PASSWORD: "${DB_PASSWORD:-postgres}"
     volumes:
       - db_data_spendcraft:/var/lib/postgresql/data
 

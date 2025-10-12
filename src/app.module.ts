@@ -1,13 +1,30 @@
 import { Module } from '@nestjs/common';
-import { BankAccountModule } from './accounts/bank-account/bank-account.module';
-import { CashModule } from './accounts/cash/cash.module';
 import { UsersModule } from './users/users.module';
-import { InvestmentModule } from './accounts/investment/investment.module';
-import { CreditcardModule } from './accounts/creditcard/creditcard.module';
-import { CreditCardModule } from './accounts/credit-card/credit-card.module';
+import { AccountsModule } from './accounts/accounts.module';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { ConfigModule, ConfigService } from '@nestjs/config';
 
 @Module({
-  imports: [BankAccountModule, CashModule, UsersModule, InvestmentModule, CreditcardModule, CreditCardModule],
+  imports: [
+    UsersModule,
+    AccountsModule,
+
+    // Configuration for DB
+    ConfigModule.forRoot({ isGlobal: true }),
+    TypeOrmModule.forRootAsync({
+      inject: [ConfigService],
+      useFactory: (cfg: ConfigService) => ({
+        type: 'postgres',
+        host: cfg.get<string>('DB_HOST'),
+        port: cfg.get<number>('DB_PORT'),
+        username: cfg.get<string>('DB_USERNAME'),
+        password: cfg.get<string>('DB_PASSWORD'),
+        database: cfg.get<string>('DB_NAME'),
+        autoLoadEntities: true,
+        synchronize: cfg.get('NODE_ENV') !== 'production',
+      }),
+    }),
+  ],
   controllers: [],
   providers: [],
 })
