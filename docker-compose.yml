@@ -1,0 +1,16 @@
+services:
+  db:
+    container_name: spendcraft_db
+    image: postgres
+    restart: always
+    ports:
+      - "2010:5432"  # Corrected spacing
+    environment:
+      POSTGRES_USER: shijith
+      POSTGRES_DB: spendcraft_db
+      POSTGRES_PASSWORD: mySecretPassword
+    volumes:
+      - db_data_spendcraft:/var/lib/postgresql/data
+
+volumes:
+  db_data_spendcraft:
