@@ -33,9 +33,9 @@ export class CreateAccountDto {
   // Optional bank-specific fields to create a linked BankAccount row
 
   @IsString()
-  @IsNotEmpty()
   @Length(10, 120)
-  accountNumber: string;
+  @IsOptional()
+  accountNumber?: string;
 
   @IsOptional()
   @IsString()
