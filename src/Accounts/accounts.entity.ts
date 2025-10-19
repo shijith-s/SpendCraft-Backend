@@ -40,7 +40,8 @@ export class Account {
   @Column({ type: 'numeric', precision: 16, scale: 2, default: 0 })
   openingBalance: string;
 
-  @OneToOne(() => BankAccount, (b) => b.account) bank?: BankAccount;
+  @OneToOne(() => BankAccount, (b) => b.account, { cascade: true })
+  bank?: BankAccount;
   //   @OneToOne(() => CashAccount, (c) => c.account) cash?: CashAccount;
   //   @OneToOne(() => CreditCardAccount, (c) => c.account)
   //   creditCard?: CreditCardAccount;

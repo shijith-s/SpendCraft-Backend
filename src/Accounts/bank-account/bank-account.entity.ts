@@ -6,9 +6,12 @@ export class BankAccount {
   @PrimaryColumn('uuid')
   id: string;
 
-  @OneToOne(() => Account, (a) => a.bank)
+  @OneToOne(() => Account, (a) => a.bank, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'id' })
   account: Account;
+
+  @Column({ unique: true, length: 120, nullable: true })
+  accountNumber: string;
 
   @Column({ length: 80 })
   institution: string;
