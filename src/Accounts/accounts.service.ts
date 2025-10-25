@@ -102,4 +102,11 @@ export class AccountsService {
   async deleteAll() {
     return this.accountRepo.delete({});
   }
+
+  async findByUserId(userId: string) {
+    return this.accountRepo.find({
+      where: { user: { id: userId } },
+      relations: { bank: true },
+    });
+  }
 }

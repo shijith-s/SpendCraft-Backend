@@ -38,4 +38,9 @@ export class AccountsController {
   remove(@Param('id') id: string) {
     return this.accountsService.delete(id);
   }
+
+  @Get('user/:userId')
+  getByUserId(@Param('userId') userId: string) {
+    return this.accountsService.findByUserId(userId);
+  }
 }
