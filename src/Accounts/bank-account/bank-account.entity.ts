@@ -13,18 +13,6 @@ export class BankAccount {
   @Column({ unique: true, length: 120, nullable: true })
   accountNumber: string;
 
-  @Column({ length: 80 })
-  institution: string;
-
   @Column({ length: 20, nullable: true })
   accountType?: string;
-
-  @Column({ length: 11, nullable: true })
-  ifsc?: string;
-
-  @Column({ length: 4, nullable: true })
-  last4?: string;
-
-  @Column({ length: 64, nullable: true, select: false })
-  accountNumberHash?: string;
 }
